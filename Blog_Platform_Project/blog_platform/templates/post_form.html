@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if post else 'New' }} post · InkSpace{% endblock %}
+{% block content %}
+<div class="form-card wide">
+  <p class="eyebrow">SHARE YOUR THOUGHTS</p>
+  <h1>{{ 'Edit story' if post else 'Write a new story' }}</h1>
+  <form method="POST">
+    <label>Title</label><input name="title" required maxlength="180" value="{{ post.title if post else '' }}" placeholder="Give your story a title">
+    <label>Content</label><textarea name="content" rows="12" required placeholder="Start writing...">{{ post.content if post else '' }}</textarea>
+    <button class="button" type="submit">{{ 'Save changes' if post else 'Publish post' }}</button>
+    <a class="cancel" href="{{ url_for('index') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
